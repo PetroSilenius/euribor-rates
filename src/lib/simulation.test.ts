@@ -27,6 +27,11 @@ describe('annuity', () => {
     expect(payment).toBeCloseTo(1109.2, 0);
   });
 
+  it('supports a 50-year term (600 months)', () => {
+    // Known: P=200000, annual=0.03, n=600 → monthly ≈ €643.96
+    expect(annuity(200_000, 0.03, 600)).toBeCloseTo(643.96, 1);
+  });
+
   it('returns 0 when loanAmount is 0', () => {
     expect(annuity(0, 0.03, 240)).toBe(0);
   });
